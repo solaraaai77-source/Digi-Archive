@@ -9,6 +9,29 @@ import {
 } from '../data/cameras';
 import { CameraVisual } from './CameraVisual';
 import { PixelStarIcon, PixelSparkleIcon, PixelFolderIcon } from './PixelIcons';
+import toneWarmSoftImg from '../assets/images/tone_warm_soft_v2_1797345473421.jpg';
+import toneVividCrispImg from '../assets/images/tone_vivid_crisp_v2_1797345473711.jpg';
+import toneCoolFreshImg from '../assets/images/tone_cool_fresh_v2_1797345475361.jpg';
+import toneFilmNaturalImg from '../assets/images/tone_film_natural_v2_1797345474616.jpg';
+
+const TONE_SAMPLE_IMAGES: Record<ColorToneId, { src: string; alt: string }> = {
+  'warm-soft': {
+    src: toneWarmSoftImg,
+    alt: '사람 없이 딸기 케이크와 연분홍색 꽃이 놓인 테이블에 따뜻한 크림빛과 부드러운 자연광이 담긴 색감 예시 이미지',
+  },
+  'vivid-crisp': {
+    src: toneVividCrispImg,
+    alt: '사람 없이 햇살 아래 초록색 잔디밭에 세워진 빨간색 빈티지 자전거의 높은 채도와 뚜렷한 명암 대비가 담긴 색감 예시 이미지',
+  },
+  'cool-fresh': {
+    src: toneCoolFreshImg,
+    alt: '사람 없이 고요한 일본 주택가 골목길 전체에 차가운 푸른빛과 청록빛 화이트밸런스가 담긴 색감 예시 이미지',
+  },
+  'film-natural': {
+    src: toneFilmNaturalImg,
+    alt: '사람 없이 어두운 일본의 오래된 밤거리에 빛바랜 색감과 거친 필름 입자감이 담긴 색감 예시 이미지',
+  },
+};
 
 interface ToneAndPurposeSectionProps {
   activeColorTone: ColorToneId | 'all';
@@ -24,7 +47,7 @@ export function ToneAndPurposeSection({
   onOpenDetail,
 }: ToneAndPurposeSectionProps) {
   const [selectedPurposeTab, setSelectedPurposeTab] = useState<PurposeId>('portrait');
-  const [sampleImgError, setSampleImgError] = useState(false);
+  const [failedTones, setFailedTones] = useState<Partial<Record<ColorToneId, boolean>>>({});
 
   const activePurposeInfo = PURPOSES.find((p) => p.id === selectedPurposeTab)!;
   const purposeRecommendedCameras = CAMERAS.filter((cam) =>
@@ -58,6 +81,8 @@ export function ToneAndPurposeSection({
         <div className="p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {COLOR_TONES.map((tone) => {
             const isSelected = activeColorTone === tone.id;
+            const sampleMedia = TONE_SAMPLE_IMAGES[tone.id];
+            const hasImgError = Boolean(failedTones[tone.id]);
             return (
               <div
                 key={tone.id}
@@ -68,18 +93,19 @@ export function ToneAndPurposeSection({
                 }`}
               >
                 <div>
-                  {/* Sample graded image inside classic photo border */}
+                  {/* Sample image inside classic photo border */}
                   <div className="border border-win-border p-1 bg-sky-light">
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-white border border-sky-mid">
-                      {!sampleImgError ? (
+                      {!hasImgError ? (
                         <img
-                          src="/src/assets/images/sample_cafe_nostalgia_1797336580069.jpg"
-                          alt={`${tone.title} 색감 샘플`}
+                          src={sampleMedia.src}
+                          alt={sampleMedia.alt}
                           loading="lazy"
                           decoding="async"
                           referrerPolicy="no-referrer"
-                          onError={() => setSampleImgError(true)}
-                          style={{ filter: tone.cssFilter }}
+                          onError={() =>
+                            setFailedTones((prev) => ({ ...prev, [tone.id]: true }))
+                          }
                           className="w-full h-full object-cover"
                         />
                       ) : (
@@ -90,18 +116,10 @@ export function ToneAndPurposeSection({
                           }}
                         />
                       )}
-                      <div
-                        className="pointer-events-none absolute inset-0"
-                        style={{ backgroundColor: tone.tintOverlay }}
-                        aria-hidden="true"
-                      />
-                      <span className="date-stamp pointer-events-none absolute bottom-1 right-1.5 text-xs bg-black/75 px-1">
-                        {tone.sampleDate}
-                      </span>
                     </div>
                   </div>
                   <p className="mt-1 text-xs md:text-[10px] text-muted text-right">
-                    AI 생성 이미지
+                    AI 생성 이미지 (색감 예시)
                   </p>
 
                   {/* Color Swatch Strip */}

@@ -60,8 +60,20 @@ const AI_IMAGE_LIST = [
     purpose: '메인 영역(HOME) 순백색 배경의 실버·화이트·연분홍·연한 하늘색 빈티지 디카 5종 컬렉션 이미지',
   },
   {
-    file: 'sample_cafe_nostalgia_1797336580069.jpg',
-    purpose: '색감별 카메라 추천 섹션(4가지 색감 필터 비교) 샘플 이미지',
+    file: 'tone_warm_soft_v2_1797345473421.jpg',
+    purpose: '색감별 카메라 추천(따뜻하고 부드러운 색감) 실제 촬영 샘플이 아닌 AI 생성 색감 예시 (딸기 케이크·연분홍 꽃)',
+  },
+  {
+    file: 'tone_vivid_crisp_v2_1797345473711.jpg',
+    purpose: '색감별 카메라 추천(선명하고 쨍한 색감) 실제 촬영 샘플이 아닌 AI 생성 색감 예시 (잔디밭·빨간 빈티지 자전거)',
+  },
+  {
+    file: 'tone_cool_fresh_v2_1797345475361.jpg',
+    purpose: '색감별 카메라 추천(차갑고 청량한 색감) 실제 촬영 샘플이 아닌 AI 생성 색감 예시 (푸른빛 일본 주택가 골목길)',
+  },
+  {
+    file: 'tone_film_natural_v2_1797345474616.jpg',
+    purpose: '색감별 카메라 추천(필름처럼 자연스러운 색감) 실제 촬영 샘플이 아닌 AI 생성 색감 예시 (일본 밤거리·아날로그 입자)',
   },
   {
     file: 'cam_canon_pocket_1797336578071.jpg',
@@ -228,9 +240,10 @@ export function Footer({ activePage, onNavigatePage, totalCount }: FooterProps) 
               · 제품 사진 및 촬영 예시 이미지 출처
             </p>
             <p className="mt-1 text-ink pl-2">
-              외부 사이트나 제조사의 실제 제품 사진은 사용하지 않았으며, 본
-              웹사이트에 수록된 사진형 이미지(총 6종: 메인·색감 샘플 2종 +
-              제품 4종)는 Google AI Studio 이미지 생성 도구로 제작되었습니다. 나머지{' '}
+              외부 사이트나 제조사의 실제 제품 사진 및 실제 기종 촬영 샘플은 사용하지 않았으며,
+              본 웹사이트에 수록된 사진형 이미지(총 9종: 메인 1종 · 색감 예시 4종 +
+              제품 4종)는 Google AI Studio 이미지 생성 도구로 제작되었습니다. 색감별 추천
+              이미지는 실제 카메라 촬영본이 아닌 AI로 생성한 색감 비교 예시이며, 나머지{' '}
               {svgCount}개 카메라 기종 도판은 자체 제작한 SVG 벡터 일러스트입니다.
             </p>
           </div>
