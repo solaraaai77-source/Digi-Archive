@@ -43,7 +43,7 @@ export function HeroSection({
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-white border border-win-border">
               {!heroImgFailed ? (
                 <img
-                  src="/src/assets/images/hero_digicam_collection_1797342966487.jpg"
+                  src={`${import.meta.env.BASE_URL}src/assets/images/hero_digicam_collection_1797342966487.jpg`}
                   alt="순백색 배경 위에 실버·화이트·연한 하늘색·연분홍 색상의 2000년대 빈티지 디지털카메라 5대와 작은 픽셀 별·반짝이 장식이 나란히 배치된 이미지"
                   loading="lazy"
                   decoding="async"
