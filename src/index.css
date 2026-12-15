@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Silkscreen", "VT323", monospace;
+  --font-sans: "Dotum", "Gulim", "Nanum Gothic", sans-serif;
+  --font-mono: "VT323", "DotumChe", "GulimChe", monospace;
+
+  --color-sky-bg: #FFFFFF;
+  --color-sky-light: #F6F8FB;
+  --color-sky-mid: #DCEBFA;
+  --color-sky-bar: #9FC5EA;
+  --color-sky-deep: #3B6B9C;
+  --color-navy-ink: #1E3552;
+  --color-link-blue: #0033CC;
+  --color-link-hover: #CC0066;
+  --color-win-face: #F2F4F7;
+  --color-win-border: #C2CBD5;
+  --color-ink: #222B38;
+  --color-muted: #5B6676;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFFFFF;
+    color: #222B38;
+    font-family: "Dotum", "Gulim", "Nanum Gothic", sans-serif;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    color: #222B38;
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    /* White background with gentle light-gray stars, sparkles, and soft dots */
+    background-color: #FFFFFF;
+    background-image:
+      url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='96' height='96' fill='%23FFFFFF'/%3E%3Ccircle cx='18' cy='22' r='3' fill='%23E5E9F0' fill-opacity='0.85'/%3E%3Ccircle cx='72' cy='68' r='3.5' fill='%23E2E8F0' fill-opacity='0.8'/%3E%3Ccircle cx='46' cy='82' r='2' fill='%23D5DCE6' fill-opacity='0.9'/%3E%3Cpath d='M56 16 L58 21 L63 23 L58 25 L56 30 L54 25 L49 23 L54 21 Z' fill='%23D5DCE6' fill-opacity='0.95'/%3E%3Cpath d='M22 64 L23.5 67.5 L27 69 L23.5 70.5 L22 74 L20.5 70.5 L17 69 L20.5 67.5 Z' fill='%23DDE5F0' fill-opacity='0.95'/%3E%3Crect x='82' y='14' width='2' height='2' fill='%23CBD5E1'/%3E%3Crect x='10' y='44' width='2' height='2' fill='%23D8E3EE'/%3E%3Crect x='78' y='40' width='2' height='2' fill='%23CBD5E1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+}
+
+/* Humble 2000s 3D Beveled UI Button (White & Light Gray) */
+.retro-btn {
+  background: linear-gradient(180deg, #FFFFFF 0%, #ECEFF4 100%);
+  border-top: 2px solid #FFFFFF;
+  border-left: 2px solid #FFFFFF;
+  border-right: 2px solid #9AA5B4;
+  border-bottom: 2px solid #9AA5B4;
+  color: #1E3552;
+  transition: background 120ms ease;
+}
+
+.retro-btn:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E3EEF9 100%);
+}
+
+.retro-btn:active {
+  border-top: 2px solid #9AA5B4;
+  border-left: 2px solid #9AA5B4;
+  border-right: 2px solid #FFFFFF;
+  border-bottom: 2px solid #FFFFFF;
+  padding-top: 1px;
+  padding-left: 1px;
+}
+
+/* Active / Primary Button with Subtle Pale Sky-Blue Accent */
+.retro-btn-primary {
+  background: linear-gradient(180deg, #F0F7FF 0%, #D5E8FA 100%);
+  border-top: 2px solid #FFFFFF;
+  border-left: 2px solid #FFFFFF;
+  border-right: 2px solid #6F99C4;
+  border-bottom: 2px solid #6F99C4;
+  color: #163254;
+}
+
+.retro-btn-primary:hover {
+  background: linear-gradient(180deg, #F7FBFF 0%, #C7E0F8 100%);
+}
+
+.retro-btn-primary:active {
+  border-top: 2px solid #6F99C4;
+  border-left: 2px solid #6F99C4;
+  border-right: 2px solid #FFFFFF;
+  border-bottom: 2px solid #FFFFFF;
+}
+
+/* Classic Windows inset input/box */
+.retro-inset {
+  background-color: #FFFFFF;
+  border-top: 2px solid #9BA7B6;
+  border-left: 2px solid #9BA7B6;
+  border-right: 2px solid #EEF2F6;
+  border-bottom: 2px solid #EEF2F6;
+}
+
+/* Classic blue underlined link */
+.retro-link {
+  color: #0033CC;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.retro-link:hover {
+  color: #CC0066;
+}
+
+/* Dashed 2000s Divider */
+.retro-hr {
+  border: 0;
+  border-top: 1px dashed #C2CBD5;
+  height: 0;
+}
+
+/* Gentle subtle twinkle animation */
+@keyframes gentle-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.92); }
+}
+
+.animate-twinkle {
+  animation: gentle-twinkle 2.6s ease-in-out infinite;
+}
+
+.animate-twinkle-delay {
+  animation: gentle-twinkle 3.2s ease-in-out 1.1s infinite;
+}
+
+/* Retro LED date stamp */
+.date-stamp {
+  font-family: "VT323", monospace;
+  font-variant-numeric: tabular-nums;
+  color: #FF7A26;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.75);
+  letter-spacing: 0.08em;
+}
+
+/* Responsive Camera Grid: 1 col (<360px) -> 2 cols (360-767px) -> 3 cols (768-1023px) -> 4 cols (>=1024px) */
+.responsive-camera-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 360px) {
+  .responsive-camera-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) {
+  .responsive-camera-grid {
+    gap: 0.875rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .responsive-camera-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-camera-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Mobile-first legibility & 44px touch ergonomics (< 768px) without altering PC layout */
+@media (max-width: 767px) {
+  body {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .mobile-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .mobile-touch-row {
+    min-height: 44px;
+  }
+
+  .mobile-readable {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .mobile-url-wrap {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+/* Tablet layout tuning (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tablet-wrap-bar {
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-twinkle,
+  .animate-twinkle-delay {
+    animation: none;
+  }
+}

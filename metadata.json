@@ -1,0 +1,6 @@
+{
+  "name": "Digi Archive",
+  "description": "빈티지 디지털카메라의 브랜드별 특징, 색감, 주요 사양 비교 및 입문자 가이드를 제공하는 레트로 디지털카메라 아카이브 웹사이트",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
